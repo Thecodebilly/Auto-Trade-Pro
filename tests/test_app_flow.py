@@ -193,7 +193,6 @@ def test_public_inventory_get_replaces_legacy_showroom_cache_with_live_scan(
 ):
     app = _app(tmp_path)
     client = app.test_client()
-    dealer = fetch_dealer_by_slug(tmp_path / "autotrade.db", "south-florida-demo")
 
     with connect(tmp_path / "autotrade.db") as conn:
         source_id = conn.execute(
