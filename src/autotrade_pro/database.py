@@ -1707,26 +1707,6 @@ def _inventory_image_order_params() -> tuple[str, ...]:
     )
 
 
-_INVENTORY_UPSERT_FIELDS = [
-    "year",
-    "make",
-    "model",
-    "trim",
-    "body_style",
-    "price",
-    "mileage",
-    "ext_color",
-    "int_color",
-    "transmission",
-    "drivetrain",
-    "engine",
-    "description",
-    "images_json",
-    "detail_url",
-    "scraped_at",
-]
-
-
 def upsert_inventory_vehicles(
     db_path: Path,
     dealer_id: int,
