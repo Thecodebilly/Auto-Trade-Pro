@@ -1089,37 +1089,6 @@ def fetch_market_snapshots(
         return [dict(row) for row in fallback]
 
 
-def upsert_market_snapshot(db_path: Path, snapshot: dict[str, Any]) -> None:
-    with connect(db_path) as conn:
-        conn.execute(
-            """
-            INSERT INTO market_snapshots (
-                vin_pattern, year, make, model, trim, region, source,
-                retail_value, wholesale_value, sample_size, days_supply,
-                confidence, captured_at, raw_json
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                snapshot.get("vin_pattern", ""),
-                snapshot.get("year"),
-                snapshot["make"].strip().upper(),
-                snapshot["model"].strip().upper(),
-                snapshot.get("trim", ""),
-                snapshot.get("region", "south_florida"),
-                snapshot["source"],
-                int(snapshot["retail_value"]),
-                int(snapshot["wholesale_value"]),
-                int(snapshot.get("sample_size", 0)),
-                int(snapshot.get("days_supply", 0)),
-                float(snapshot.get("confidence", 0.7)),
-                snapshot.get("captured_at", utc_now()),
-                _json(snapshot.get("raw", {})),
-            ),
-        )
-        conn.commit()
-
-
 def create_valuation(db_path: Path, payload: dict[str, Any]) -> int:
     now = utc_now()
     fields = [
@@ -1738,26 +1707,6 @@ def _inventory_image_order_params() -> tuple[str, ...]:
     )
 
 
-_INVENTORY_UPSERT_FIELDS = [
-    "year",
-    "make",
-    "model",
-    "trim",
-    "body_style",
-    "price",
-    "mileage",
-    "ext_color",
-    "int_color",
-    "transmission",
-    "drivetrain",
-    "engine",
-    "description",
-    "images_json",
-    "detail_url",
-    "scraped_at",
-]
-
-
 def upsert_inventory_vehicles(
     db_path: Path,
     dealer_id: int,
@@ -1929,22 +1878,6 @@ def list_inventory_vehicles(
                 d["images"] = []
             result.append(d)
         return result
-
-
-def get_inventory_vehicle(db_path: Path, vehicle_id: int) -> dict[str, Any] | None:
-    with connect(db_path) as conn:
-        row = conn.execute(
-            "SELECT * FROM inventory_vehicles WHERE id = ?",
-            (vehicle_id,),
-        ).fetchone()
-        if row is None:
-            return None
-        d = dict(row)
-        try:
-            d["images"] = json.loads(d.get("images_json") or "[]")
-        except Exception:
-            d["images"] = []
-        return d
 
 
 def update_inventory_vehicle(

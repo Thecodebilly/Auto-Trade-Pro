@@ -454,14 +454,6 @@
       letter-spacing: 0;
     }
     .mini-list { display: grid; gap: 10px; }
-    .mini-item {
-      padding: 12px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fff;
-    }
-    .mini-item strong { display: block; }
-    .mini-item span { color: var(--muted); font-size: 13px; }
     .status-line {
       margin-top: 16px;
       padding: 12px;
@@ -1644,8 +1636,7 @@
       pricingReasoningPromise: null,
       pricingReasoningPublicId: "",
       selectedPurchase: null,
-      dealEstimate: null,
-      appointment: null
+      dealEstimate: null
     };
     const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
@@ -2875,7 +2866,6 @@
           renderValuationOffer();
           result = await submitAppointment(payload);
         }
-        state.appointment = result.valuation;
         renderConfirmation(result.valuation);
         go(8);
       } catch (error) {

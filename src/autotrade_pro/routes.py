@@ -15,7 +15,6 @@ from flask import (
     Blueprint,
     Response,
     abort,
-    current_app,
     jsonify,
     redirect,
     render_template,
@@ -48,7 +47,6 @@ from .database import (
     fetch_first_dealer,
     fetch_valuation_by_public_id,
     get_inventory_source,
-    get_inventory_vehicle,
     list_crm_events,
     list_data_source_status,
     list_dealer_leads,
@@ -1154,13 +1152,6 @@ def _has_manual_vehicle(vehicle: Any) -> bool:
     return all(str(vehicle.get(key, "")).strip() for key in ["year", "make", "model"])
 
 
-def _int_or_none(value: object) -> int | None:
-    try:
-        return int(float(str(value).strip()))
-    except (TypeError, ValueError):
-        return None
-
-
 def _float_or_default(value: object, default: float) -> float:
     try:
         return float(str(value).strip())
@@ -1232,10 +1223,3 @@ def _save_photos(
                 "size_bytes": full_path.stat().st_size,
             },
         )
-
-
-def _iso_to_display(value: str) -> str:
-    try:
-        return datetime.fromisoformat(value).strftime("%b %-d, %Y")
-    except Exception:
-        return value

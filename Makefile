@@ -29,4 +29,4 @@ real-trade-fixture:
 
 zip:
 	rm -f autotrade-pro.zip
-	zip -r autotrade-pro.zip server.py wsgi.py pyproject.toml requirements.txt requirements-dev.txt Procfile runtime.txt README.md readme.md Dockerfile railway.toml docker-compose.yml docker-compose.dev.yml Makefile .env.example .python-version .gitignore .dockerignore .github src scripts tests -x "__pycache__/*" "*/__pycache__/*" "*.egg-info/*"
+	zip -r autotrade-pro.zip server.py wsgi.py pyproject.toml requirements.txt requirements-dev.txt Procfile runtime.txt README.md Dockerfile railway.toml docker-compose.yml docker-compose.dev.yml Makefile .env.example .python-version .gitignore .dockerignore .github src scripts tests -x "__pycache__/*" "*/__pycache__/*" "*.egg-info/*"
